@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LogiMate - Delivery & Logistics Assistant">
+    <title>{{ bot_name }} — Delivery & Logistics Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="chat-card" aria-label="Delivery and Logistics Assistant">
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">↗</div>
+                    <div>
+                        <h1>{{ bot_name }}</h1>
+                        <p>Delivery &amp; Logistics Assistant</p>
+                    </div>
+                </div>
+                <button id="clearChat" class="clear-button" type="button">Clear chat</button>
+            </header>
+
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+                <div class="message-row bot-row">
+                    <div class="avatar bot-avatar" aria-hidden="true">L</div>
+                    <div class="message bot-message">
+                        <p>Hi! I’m LogiMate. I can help with delivery, shipment, routing, warehouse, tracking concepts, and logistics operations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator hidden" aria-live="polite">
+                <span></span><span></span><span></span>
+                <span class="typing-text">LogiMate is thinking…</span>
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+                <label class="sr-only" for="messageInput">Type your message</label>
+                <textarea
+                    id="messageInput"
+                    rows="1"
+                    maxlength="4000"
+                    placeholder="Ask about delivery or logistics…"
+                    autocomplete="off"
+                ></textarea>
+                <button id="sendButton" type="submit" aria-label="Send message">Send</button>
+            </form>
+            <p class="footer-note">Specialized for Delivery &amp; Logistics • Local Flask app</p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
